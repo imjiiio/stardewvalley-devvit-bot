@@ -1,0 +1,32 @@
+name: Bot Feedback or Bug Report
+description: Report wrong game info, a typo, a bug, or share ideas to improve the Stardew Valley Reddit Bot.
+title: "[Feedback]: "
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: Type of Feedback
+      options:
+        - Wrong / Outdated Game Info
+        - Bug / Bot Didn't Reply
+        - Reply Formatting / Length Suggestion
+        - Feature Request
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Tell us what happened, which [[Item]] was involved, or what you'd like improved.
+      placeholder: "e.g. The base sell price for ..."
+    validations:
+      required: true
+
+  - type: input
+    id: reddit_link
+    attributes:
+      label: Link to Reddit Comment (optional)
+      placeholder: "https://www.reddit.com/r/..."
