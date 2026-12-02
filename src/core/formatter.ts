@@ -61,7 +61,7 @@ export function formatItemReply(
 
   const footer =
     '\n\n---\n' +
-    `^(Stardew Bot · Use [[Item]] · [GitHub](${REPO_URL}) · Reply !optout to opt out)`;
+    `^(Stardew Bot · Summon me in any comment with [[Item Name]], e.g. [[Starfruit]] · [GitHub](${REPO_URL}) · Reply !optout to opt out)`;
 
   return {
     markdown: body + footer,
