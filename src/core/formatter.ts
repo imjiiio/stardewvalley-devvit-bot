@@ -3,6 +3,7 @@ import type { StardewItem } from './catalog';
 export const MAX_ITEMS_PER_REPLY = 5;
 const MAX_ITEMS_FOR_TRIVIA = 2;
 const REPO_URL = 'https://github.com/imjiiio/stardewvalley-devvit-bot';
+const FEEDBACK_URL = `${REPO_URL}/issues/new/choose`;
 
 export type FormattedReply = {
   markdown: string | null;
@@ -61,7 +62,7 @@ export function formatItemReply(
 
   const footer =
     '\n\n---\n' +
-    `^(Stardew Bot · Summon me in any comment with [[Item Name]], e.g. [[Starfruit]] · [GitHub](${REPO_URL}))`;
+    `^(Stardew Bot · Summon me in any comment with [[Item Name]], e.g. [[Starfruit]] · [GitHub](${REPO_URL}) · [Suggest / Feedback](${FEEDBACK_URL}))`;
 
   return {
     markdown: body + footer,
