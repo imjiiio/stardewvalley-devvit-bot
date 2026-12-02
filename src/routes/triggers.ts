@@ -14,8 +14,8 @@ import {
 import { formatItemReply } from '../core/formatter';
 import { detectIntent, extractItemQueries } from '../core/parser';
 
-const USER_COOLDOWN_SECONDS = 120;
-const THREAD_COOLDOWN_SECONDS = 60;
+const USER_COOLDOWN_SECONDS = 30;
+const THREAD_COOLDOWN_SECONDS = 15;
 const WIKI_CACHE_TTL_SECONDS = 86400;
 const DEDUP_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
