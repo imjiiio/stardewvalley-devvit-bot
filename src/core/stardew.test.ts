@@ -25,16 +25,18 @@ void describe('Stardew Valley Devvit Bot', () => {
     assert.equal(lookupLocalItem('starfruit')?.name, 'Starfruit');
     assert.equal(lookupLocalItem('elliot')?.name, 'Elliott');
     assert.equal(lookupLocalItem('pigs')?.name, 'Pig');
-    assert.equal(lookupLocalItem('truffle'), null);
+    assert.equal(lookupLocalItem('truffle')?.name, 'Truffle');
+    assert.equal(lookupLocalItem('apple')?.name, 'Apple');
+    assert.equal(lookupLocalItem('nonexistent_item_xyz'), null);
   });
 
-  void it('formats Markdown reply with quick facts, spoiler trivia, and cap', () => {
+  void it('formats compact Markdown reply with linked title, loved gifts, spoiler trivia, and clean footer', () => {
     const abigail = lookupLocalItem('Abigail');
     assert.ok(abigail);
     const formatted = formatItemReply([abigail]);
     assert.ok(formatted.markdown);
-    assert.match(formatted.markdown, /\*\*Abigail\*\*/);
-    assert.match(formatted.markdown, /\*\*Quick Facts:\*\*/);
+    assert.match(formatted.markdown, /\*\*\[Abigail\]\(https:\/\/stardewvalleywiki\.com\/Abigail\)\*\*/);
+    assert.match(formatted.markdown, /\*\*Loved Gifts:\*\*/);
     assert.match(formatted.markdown, />!.*!</);
     assert.match(formatted.markdown, /!optout/);
   });
