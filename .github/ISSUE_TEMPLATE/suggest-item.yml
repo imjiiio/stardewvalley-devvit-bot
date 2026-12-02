@@ -1,0 +1,46 @@
+name: Suggest a Stardew Item or DYK Trivia
+description: Recommend a missing Stardew Valley item, villager, fish, or fun DYK? trivia to add to the bot.
+title: "[Item]: "
+labels: ["enhancement", "item-suggestion"]
+body:
+  - type: input
+    id: item_name
+    attributes:
+      label: Item / Villager / Topic Name
+      placeholder: e.g. Tea Set, Ginger Ale, Leo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Crops
+        - Villagers
+        - Fish
+        - Animals
+        - Fruit
+        - Artisan Goods
+        - Cooking
+        - Tools / Weapons / Rings
+        - Equipment / Buildings
+        - Minerals / Resources
+        - Locations / Events
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: quick_facts
+    attributes:
+      label: Quick Facts (optional)
+      description: e.g. Loved Gifts, base sell price, growth time, or fishing window.
+      placeholder: "e.g. Base sell: 200g; Mountain Lake (Rain)"
+
+  - type: textarea
+    id: dyk_trivia
+    attributes:
+      label: Fun "DYK?" Trivia (optional)
+      description: Any fun fact, tip, or Easter egg players would enjoy seeing behind a spoiler tag!
+      placeholder: "e.g. You can feed a carrot to your horse for a speed boost!"
