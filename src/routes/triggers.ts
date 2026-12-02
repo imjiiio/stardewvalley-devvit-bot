@@ -5,18 +5,12 @@ import type {
   OnCommentSubmitRequest,
   TriggerResponse,
 } from '@devvit/web/shared';
-import {
-  fetchWikiItem,
-  lookupLocalItem,
-  normalizeKey,
-  type StardewItem,
-} from '../core/catalog';
+import { lookupLocalItem, type StardewItem } from '../core/catalog';
 import { formatItemReply } from '../core/formatter';
 import { detectIntent, extractItemQueries } from '../core/parser';
 
 const USER_COOLDOWN_SECONDS = 30;
 const THREAD_COOLDOWN_SECONDS = 15;
-const WIKI_CACHE_TTL_SECONDS = 86400;
 const DEDUP_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
 export const triggers = new Hono();
@@ -27,27 +21,6 @@ triggers.post('/on-app-install', async (c) => {
 
   return c.json<TriggerResponse>({ status: 'success' }, 200);
 });
-
-async function resolveWithWikiCache(query: string): Promise<StardewItem | null> {
-  const key = normalizeKey(query);
-  if (!key) return null;
-
-  const cacheKey = `wiki_cache:${key}`;
-  const cached = await redis.get(cacheKey);
-  if (cached !== undefined) {
-    if (cached === 'MISS') return null;
-    try {
-      return JSON.parse(cached) as StardewItem;
-    } catch {
-      // Fall through to fresh fetch on corrupted cache
-    }
-  }
-
-  const fetched = await fetchWikiItem(query);
-  const expiration = new Date(Date.now() + WIKI_CACHE_TTL_SECONDS * 1000);
-  await redis.set(cacheKey, fetched ? JSON.stringify(fetched) : 'MISS', { expiration });
-  return fetched;
-}
 
 triggers.post('/on-comment-submit', async (c) => {
   const event = await c.req.json<OnCommentSubmitRequest>();
@@ -105,19 +78,14 @@ triggers.post('/on-comment-submit', async (c) => {
     return c.json<TriggerResponse>({ status: 'success' }, 200);
   }
 
-  // 4. 3-tier resolution: Local JSON -> Cached Wiki API (flag missing) -> Silent ignore
+  // 4. Resolve items against local 199-item JSON catalog (log misses to Redis for curation)
   const resolved: StardewItem[] = [];
   for (const query of items) {
     const local = lookupLocalItem(query);
     if (local) {
       resolved.push(local);
-      continue;
-    }
-
-    const wikiItem = await resolveWithWikiCache(query);
-    if (wikiItem) {
-      resolved.push(wikiItem);
-      await redis.zIncrBy('missing_items', wikiItem.name, 1);
+    } else {
+      await redis.zIncrBy('missing_items', query.toLowerCase(), 1);
     }
   }
 
