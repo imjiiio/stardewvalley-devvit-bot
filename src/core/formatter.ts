@@ -3,7 +3,7 @@ import type { StardewItem } from './catalog';
 export const MAX_ITEMS_PER_REPLY = 5;
 const MAX_ITEMS_FOR_TRIVIA = 2;
 const REPO_URL = 'https://github.com/imjiiio/stardewvalley-devvit-bot';
-const FEEDBACK_URL = `${REPO_URL}/issues/new/choose`;
+const FEEDBACK_URL = 'https://stardew-bot-portal.web.app';
 
 export type FormattedReply = {
   markdown: string | null;
