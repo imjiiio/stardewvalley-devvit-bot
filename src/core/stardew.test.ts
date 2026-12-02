@@ -38,6 +38,6 @@ void describe('Stardew Valley Devvit Bot', () => {
     assert.match(formatted.markdown, /\*\*\[Abigail\]\(https:\/\/stardewvalleywiki\.com\/Abigail\)\*\*/);
     assert.match(formatted.markdown, /\*\*Loved Gifts:\*\*/);
     assert.match(formatted.markdown, />!.*!</);
-    assert.match(formatted.markdown, /!optout/);
+    assert.match(formatted.markdown, /Summon me in any comment/);
   });
 });
