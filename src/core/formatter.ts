@@ -1,13 +1,24 @@
 import type { StardewItem } from './catalog';
 
 export const MAX_ITEMS_PER_REPLY = 5;
-const REPO_URL = 'https://github.com/imjiiio/stardew-reddit-bot';
+const MAX_ITEMS_FOR_TRIVIA = 2;
+const REPO_URL = 'https://github.com/imjiiio/stardewvalley-devvit-bot';
 
 export type FormattedReply = {
   markdown: string | null;
   matchedItems: string[];
   truncatedCount: number;
 };
+
+function formatQuickFactsLine(raw: string): string {
+  const colonIdx = raw.indexOf(':');
+  if (colonIdx > 0 && colonIdx <= 24) {
+    const label = raw.slice(0, colonIdx).trim();
+    const rest = raw.slice(colonIdx + 1).trim();
+    return `• **${label}:** ${rest}`;
+  }
+  return `• **Quick Facts:** ${raw}`;
+}
 
 export function formatItemReply(
   items: readonly StardewItem[],
@@ -29,17 +40,18 @@ export function formatItemReply(
     return { markdown: null, matchedItems: [], truncatedCount: 0 };
   }
 
+  const includeTrivia = sliced.length <= MAX_ITEMS_FOR_TRIVIA;
+
   const sections = sliced.map((item) => {
     const meta = item.season ? `${item.category} · ${item.season}` : item.category;
-    const lines = [`**${item.name}** *(${meta})*: ${item.description}`];
+    const lines = [`**[${item.name}](${item.wikiUrl})** *(${meta})* — ${item.description}`];
     if (item.quickFacts) {
-      lines.push(`**Quick Facts:** ${item.quickFacts}`);
+      lines.push(formatQuickFactsLine(item.quickFacts));
     }
-    if (item.trivia) {
-      lines.push(`**DYK?:** >!${item.trivia}!<`);
+    if (includeTrivia && item.trivia) {
+      lines.push(`• **DYK?** >!${item.trivia}!<`);
     }
-    lines.push(`Wiki: [${item.name}](${item.wikiUrl})`);
-    return lines.join('\n\n');
+    return lines.join('  \n');
   });
 
   let body = sections.join('\n\n---\n\n');
@@ -49,7 +61,7 @@ export function formatItemReply(
 
   const footer =
     '\n\n---\n' +
-    `^(I'm a Stardew Valley lookup bot! Mention items with \`[[Item Name]]\` · [GitHub](${REPO_URL}) · reply \`!optout\` to opt out.)`;
+    `^(Stardew Bot · Use [[Item]] · [GitHub](${REPO_URL}) · Reply !optout to opt out)`;
 
   return {
     markdown: body + footer,
