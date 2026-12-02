@@ -15,13 +15,7 @@
   },
   "permissions": {
     "reddit": true,
-    "redis": true,
-    "http": {
-      "enable": true,
-      "domains": [
-        "stardewvalleywiki.com"
-      ]
-    }
+    "redis": true
   },
   "dev": {
     "subreddit": "stardewvalley_bot_dev"
